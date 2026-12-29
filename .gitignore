@@ -23,3 +23,5 @@ projects/
 /.workspace/Maps/MemoryMap/private/
 # Per-user changelog pointer for manual workspace sync
 .workspace-state
+# Per-user release log pointer for manual workspace sync
+.workspace-release-state

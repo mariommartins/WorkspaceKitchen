@@ -40,6 +40,7 @@ Confirm these files exist:
 - `AGENTS.md`
 - `README.md`
 - `CHANGELOG.md`
+- `.workspace/RELEASELOG.md`
 - `.workspace/WorkspaceSync.md`
 - `.workspace/Maps/ProjectMap/MAP.md`
 - `.workspace/Maps/PersonaMap/MAP.md`
@@ -48,10 +49,12 @@ Confirm these files exist:
 If a tracked file is missing, report it rather than reconstructing or replacing
 it silently.
 
-## 3. Initialize changelog state
+## 3. Initialize changelog and release state
 
-Use the `workspace_changelog` skill to initialize the local changelog
-pointer.
+Use the `workspace_changelog` skill to initialize the local changelog pointer.
+If `.workspace-release-state` is missing, use `workspace_release_sync` to
+initialize its baseline pointer from the local `.workspace/RELEASELOG.md` and
+stop there.
 
 ## 4. Reconcile workspace skills
 

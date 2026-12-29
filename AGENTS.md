@@ -18,7 +18,8 @@ purpose, or what it is for.
 
 Record only details the user confirms; do not invent a name or purpose. Use the
 confirmed name to replace references to `WorkspaceKitchen` in workspace-owned
-files, except this setup guide (`AGENTS.md`). In `README.md`, remove the
+files, except this setup guide (`AGENTS.md`) and the release log source URL in
+`.workspace/Skills/workspace_release_sync/SKILL.md`. In `README.md`, remove the
 WorkspaceKitchen template section above the separator, replace the
 `<Workspace Name>` placeholder with the confirmed name, and replace the
 blockquote placeholder with a short description of the confirmed purpose. Do
@@ -68,6 +69,7 @@ Confirm these files exist:
 - `BAKED_AGENTS.md`
 - `README.md`
 - `CHANGELOG.md`
+- `.workspace/RELEASELOG.md`
 - `.workspace/SETUP.md`
 - `.workspace/WorkspaceSync.md`
 - `.workspace/Maps/ProjectMap/MAP.md`
@@ -77,10 +79,12 @@ Confirm these files exist:
 If a tracked file is missing, report it rather than reconstructing or replacing
 it silently.
 
-## 5. Initialize changelog state
+## 5. Initialize changelog and release state
 
-Use the `workspace_changelog` skill to initialize the local changelog
-pointer.
+Use the `workspace_changelog` skill to initialize the local changelog pointer.
+Use the `workspace_release_sync` skill to initialize `.workspace-release-state`
+to the newest release entry in the local `.workspace/RELEASELOG.md`, or `none`
+when there are no entries.
 
 ## 6. Reconcile workspace skills
 
@@ -114,14 +118,14 @@ project. Do not make changes inside a project checkout unless the user asks.
 ## 8. Verify and report
 
 Verify the workspace root, workspace identity (name and purpose), destination
-remote and fork or independent setup, changelog pointer, each canonical skill
-and its discoverable symlink, and each project that was cloned or already
-present. Confirm `BAKED_AGENTS.md` and `.workspace/SETUP.md` are present and
-ready to become the baked workspace's entry points. Confirm `README.md` no
-longer contains the WorkspaceKitchen template section or placeholders. Report
-what is ready, skipped, or needs a follow-up, including any missing destination
-remote or missing repository. Do not run project scripts as part of workspace
-setup.
+remote and fork or independent setup, changelog and release pointers, each
+canonical skill and its discoverable symlink, and each project that was cloned
+or already present. Confirm `BAKED_AGENTS.md` and `.workspace/SETUP.md` are
+present and ready to become the baked workspace's entry points. Confirm
+`README.md` no longer contains the WorkspaceKitchen template section or
+placeholders. Report what is ready, skipped, or needs a follow-up, including any
+missing destination remote or missing repository. Do not run project scripts as
+part of workspace setup.
 
 ## 9. Finalize the baked workspace
 
