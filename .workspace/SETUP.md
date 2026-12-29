@@ -9,8 +9,9 @@ external skills, run background sync, or access live devices.
 Check for `user-profile.md` at the workspace root.
 
 - If it exists, read it and preserve it.
-- If it is missing, ask user for their role and preferred level of detail.
-  Create it only after they answer, using:
+- If it is missing, ask user for their profession or role and infer an
+  appropriate presentation style from it. Create it only after they answer,
+  using:
 
   ```md
   # User Profile
@@ -18,6 +19,17 @@ Check for `user-profile.md` at the workspace root.
   - **Role:** <role>
   - **Presentation style:** <how results should be presented>
   ```
+
+Examples of the presentation style bullet:
+
+- Product Manager / Product Owner / non-technical -> `Present results in clear, low-jargon language, focusing on customer impact, business impact, conclusions, and recommended actions.`
+- Product Analyst / semi-technical stakeholder -> `Present results in clear language with moderate technical detail, explaining system behaviour, impact, and trade-offs without assuming deep engineering knowledge.`
+- QA Engineer -> `Present results with technical detail focused on test coverage, failure paths, and reproduction steps, including system behaviour and observable symptoms.`
+- Engineer (any platform) -> `Explain the mechanics and reasoning: what the code does, why it behaves that way, and what the implications are. When work touches code outside the user's platform, anchor explanations in their own platform rather than just quoting unfamiliar code.`
+- Designer / Tech Manager -> `Present results clearly, balancing technical context with user experience or team-level impact as appropriate.`
+
+If the role does not match an example, infer a concise presentation style from
+it.
 
 Do not overwrite a profile that already exists.
 
