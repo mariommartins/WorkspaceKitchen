@@ -1,20 +1,20 @@
 # WorkspaceKitchen Setup
 
-This is the WorkspaceKitchen repository entry point and an agent-facing guide
-for creating a user's own baked workspace from this skeleton. Do not execute it
-until user confirms setup. It configures this workspace only; it does not
-install external skills, create remote repositories, run background sync, or
-access live devices.
+This is the WorkspaceKitchen repository root entry point and an agent-facing
+guide for creating a user's own baked workspace from this skeleton. Any session
+that loads this file at the workspace root starts this setup immediately,
+without waiting for a separate prompt, and follows the steps in order, asking
+the user for the details each step requires. Setup configures this workspace
+only; it does not install external skills, create remote repositories, run
+background sync, or access live devices.
 
 The flow applies whether the workspace stays WorkspaceKitchen, is a fork of an
 existing repository, or is an independent copy with its own repository.
 
 ## 1. Confirm the workspace identity
 
-Ask user for:
-
-- the workspace name;
-- the workspace purpose, or what it is for.
+Ask user for the workspace name first. After they answer, ask for the workspace
+purpose, or what it is for.
 
 Record only details the user confirms; do not invent a name or purpose. Use the
 confirmed name to replace references to `WorkspaceKitchen` in workspace-owned
