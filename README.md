@@ -7,9 +7,10 @@ repositories, then turns the skeleton into a baked workspace ready for its user.
 
 During setup, the agent confirms the workspace identity, asks about Git
 conventions and destination remote, verifies entry points and skills, and sets up
-project checkouts. It then removes this WorkspaceKitchen section from `AGENTS.md`
-and `README.md`, pushes when a remote is configured, and renames the root
-directory to the chosen workspace name.
+project checkouts. It removes this WorkspaceKitchen section from `README.md`. At
+the end of setup, it replaces the setup `AGENTS.md` with `BAKED_AGENTS.md`,
+pushes when a remote is configured, and renames the root directory to the chosen
+workspace name.
 
 The section below is the README that the baked workspace will get. When the
 workspace is baked, remove this section and the separator below.
