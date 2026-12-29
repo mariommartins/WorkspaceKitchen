@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: add-distinct-skill
+expected_outcome: |
+  The new skill is created at a unique canonical path with matching frontmatter
+  and directory name, a working discovery symlink, and exactly one entry in
+  WorkspaceSync.md and the README skills table. No unrelated skill, setup file,
+  root routing, or changelog entry is changed without a reason.

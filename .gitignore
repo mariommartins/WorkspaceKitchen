@@ -1,0 +1,25 @@
+# macOS
+.DS_Store
+
+# Secrets and signing material (never commit these)
+opencode-pairing-qr.png
+*.jks
+*.keystore
+*.pem
+**/key.pass
+
+# Local Google OAuth credentials and tokens
+credentials.json
+token.json
+client_secret*.json
+oauth_client*.json
+*.credentials.json
+*.token.json
+
+# Local project checkouts (managed by their own repositories)
+projects/
+
+# Local-only personal memory (never version or force-add)
+/.workspace/Maps/MemoryMap/private/
+# Per-user changelog pointer for manual workspace sync
+.workspace-state

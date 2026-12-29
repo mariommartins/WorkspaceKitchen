@@ -1,0 +1,111 @@
+---
+name: workspace_project_setup
+description: |
+  Use whenever adding, cloning, registering, or setting up a new standalone
+  project checkout under WorkspaceKitchen's `projects/` directory. Trigger even when the
+  user does not mention maps or sync files: this workflow covers the clone,
+  safety checks, project map, setup guidance, README, and manual sync manifest.
+---
+
+# Add a project checkout to WorkspaceKitchen
+
+Use this skill when the user explicitly asks to add a project checkout under
+`projects/`. Treat it as an end-to-end workspace integration, not just a
+`git clone` command.
+
+An explicit request such as “add this repository to my workspace” or “clone
+this project into `projects/`” authorizes the clone. A request to document,
+review, or plan a project does not. Ask for missing repository URL or desired
+checkout path. Never choose a potentially conflicting path or clone over an
+existing directory.
+
+## 1. Load only relevant workspace context
+
+1. Follow root `AGENTS.md` and the user's profile. Respect the session sync
+   decision; adding a project is not permission to sync unrelated checkouts.
+2. Read `.workspace/WorkspaceSync.md`, `.workspace/Maps/ProjectMap/MAP.md`,
+   the relevant focused project map(s), and the applicable parts of `README.md`
+   and `.workspace/SETUP.md`.
+3. Read `workspace_map_creation` for map structure and link conventions.
+4. Inspect `.gitignore` and nearby project docs before deciding which workspace
+   references need changes. `projects/` is currently ignored as a whole; do not
+   add a narrow ignore rule unless the existing policy has changed.
+
+## 2. Establish the project identity and location
+
+Confirm the canonical remote URL and exact checkout path. Prefer the same
+transport convention used by the other workspace checkouts. Check whether the
+checkout is top-level or nested inside another project; nested repositories
+remain independent checkouts, not submodules, unless the user specifically
+requests otherwise.
+
+Before cloning, inspect the destination with `ls`/`test` and Git. If it already
+contains the expected checkout, verify it without recloning. If it exists but
+is another repository or unrelated directory, stop and ask what the user wants
+done. Never move, delete, or repair an existing path automatically.
+
+Clone only after the user explicitly requested project setup and the exact
+remote and destination are known. Use a normal `git clone` to the exact path;
+do not use `--force`, reset, clean, or overwrite options. If cloning fails or
+produces an unexpected state, report it and stop rather than repairing
+automatically.
+
+For a successful clone, verify:
+
+- `git rev-parse --show-toplevel` is the intended checkout path;
+- `origin` is the requested remote;
+- the checked-out branch and upstream are sensible for the repository;
+- the worktree is clean.
+
+Do not make code or documentation changes inside the project repository unless
+the user separately asks. Read its README and any project-owned `AGENTS.md` as
+context; treat them as guidance for that repository, not as permission to edit
+it.
+
+## 3. Integrate the project into workspace guidance
+
+Keep detailed project facts in one canonical focused map. Update the following
+workspace-owned locations as applicable:
+
+1. **Project map:** Add a focused `.workspace/Maps/ProjectMap/<topic>.md`, or
+   extend an existing map when the project belongs to that domain. Keep it
+   concise: identify the checkout, explain its scope, and route to the project's
+   own README or `AGENTS.md` for details. Do not copy project documentation.
+2. **Project map index:** Add or update the row in
+   `.workspace/Maps/ProjectMap/MAP.md`.
+3. **Manual sync manifest:** Add the exact checkout path and canonical remote
+   under “Expected checkouts” in `.workspace/WorkspaceSync.md`. Keep parent
+   repositories before nested checkouts and document any independent nested
+   repository relationship. The guarded reconciliation rules already apply;
+   do not duplicate them for each project.
+4. **First-run setup:** Update `.workspace/SETUP.md`'s entry-point verification
+   list when the new focused map is a required tracked workspace entry point.
+   Do not add a local clone to that file's static checklist.
+5. **README:** Update the project inventory table and repository layout. Update
+   the map diagram when it depicts the new project category or is otherwise
+   intended to enumerate projects.
+6. **Root routing:** Update `AGENTS.md` only if a new durable routing rule is
+   needed for the project. Prefer its existing route through the Project Map;
+   avoid adding project details or redundant skill instructions to root
+   guidance.
+7. **Ignore policy:** Preserve the existing `projects/` ignore rule. Do not
+   force-add checkout contents to WorkspaceKitchen.
+
+Do not add a `CHANGELOG.md` entry for workspace changes fully represented by
+tracked Git edits. Use `workspace_changelog` only if there is separate
+local residue or a one-time transition that a normal pull cannot represent.
+
+## 4. Verify consistency
+
+Before finishing:
+
+- Check every changed local Markdown link and search for stale or duplicate
+  project paths.
+- Confirm the map index, sync manifest, README, and setup checklist agree on
+  the project path and purpose.
+- Confirm `projects/` remains ignored and the new checkout was not staged in
+  the WorkspaceKitchen repository.
+- Run `git diff --check` and review the full workspace diff.
+- Report the clone state, changed workspace files, and any follow-up needed.
+
+Do not commit, push, or open a pull request unless the user explicitly asks.

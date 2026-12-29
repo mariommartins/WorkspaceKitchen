@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: rename-existing-skill
+expected_outcome: |
+  The skill's canonical directory and frontmatter name are renamed together.
+  The new symlink and all workspace registrations point to the new path, the old
+  references are removed, the existing guidance is preserved, and no unrelated
+  files or Git history are changed.

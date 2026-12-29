@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: avoid-duplicate-skill
+expected_outcome: |
+  The agent checks the existing memory-creation skill, recognizes that the
+  requested workflow is already covered, and proposes extending that canonical
+  skill rather than creating duplicate guidance. It makes no overlapping skill
+  or registration changes without the user's agreement.
