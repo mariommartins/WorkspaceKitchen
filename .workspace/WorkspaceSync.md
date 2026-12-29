@@ -23,7 +23,13 @@ itself.
 Use the `workspace_changelog` skill for deciding whether and how to add
 entries, and for processing `CHANGELOG.md` and `.workspace-state` during sync.
 
-## 3. Reconcile project repositories
+## 3. Process release log entries
+
+Use the `workspace_release_sync` skill to check the release log source for
+entries newer than `.workspace-release-state` and offer confirmed template
+updates during explicit sync.
+
+## 4. Reconcile project repositories
 
 Expected checkouts:
 
@@ -44,7 +50,7 @@ Before any pull, verify `git rev-parse --show-toplevel`, the `origin` URL, the
 current branch, upstream, and clean status. Keep each repository's Git operations
 separate.
 
-## 4. Reconcile workspace skills
+## 5. Reconcile workspace skills
 
 The canonical skill source is `.workspace/Skills/`. These are workspace skills
 already versioned here, not baseline skills to install from another repository:
@@ -56,6 +62,8 @@ already versioned here, not baseline skills to install from another repository:
   run locally
 - `workspace_map_creation` — create and maintain workspace map families
 - `workspace_changelog` — when and how to add or process changelog entries
+- `workspace_release_sync` — check and apply template release updates during
+  explicit sync
 - `workspace_project_setup` — add and register project checkouts under `projects/`
 - `workspace_documentation_setup` — add and route source guides under `documentation/`
 - `workspace_persona_creation` — create and maintain named workspace personas
@@ -81,13 +89,13 @@ After confirming or creating a correct link, touch its path to notify OpenCode
 that the linked skill may need re-indexing. Summarize which links were already
 correct, created, declined, or skipped.
 
-## 5. Report
+## 6. Report
 
 Summarize outcomes briefly:
 
 - which repositories were cloned, pulled, or skipped and why
 - which skill links were correct, created, declined, or skipped
-- changelog processing outcomes
+- changelog and release log processing outcomes
 - any follow-up needed, such as a missing remote or local changes
 
 Do not write a sync timestamp. Do not send telemetry or run background work.

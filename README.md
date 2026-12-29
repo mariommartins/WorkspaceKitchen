@@ -80,6 +80,7 @@ flowchart TD
 |---|---|---|
 | `AGENTS.md` | Workspace rules and routing. | The entry point for requests. |
 | `.workspace/SETUP.md` | First-run setup guide for the workspace. | Run when `user-profile.md` is missing. |
+| `.workspace/RELEASELOG.md` | Template release entries checked during sync. | Entries newer than the local release pointer. |
 | `projects/` | Local project checkouts managed by their own repositories and ignored by the workspace. | The relevant focused map in `.workspace/Maps/ProjectMap/MAP.md`. |
 | `documentation/` | Local source guides that point to authoritative remote materials; the materials stay in their source repositories. | The relevant topic's `source_of_truth.md`, indexed by `.workspace/Maps/ProjectMap/MAP.md`. |
 | `.workspace/Maps/` | Workspace map families for projects, memories, and personas. | The relevant family's `MAP.md`. |
@@ -103,13 +104,21 @@ At every session start the workspace agent asks whether the user wants a sync;
 no repository is pulled without the user's agreement. On yes, the agent follows
 `.workspace/WorkspaceSync.md`, checks each Git working tree and upstream, and
 uses fast-forward-only pulls. It also checks that each `.agents/skills/` link
-points to the matching canonical skill under `.workspace/Skills/`. Dirty or
-ambiguous checkouts and unexpected skill paths are reported and left untouched.
+points to the matching canonical skill under `.workspace/Skills/` and uses
+`workspace_release_sync` to check the template release log, asking before
+applying any new release actions. Dirty or ambiguous checkouts and unexpected
+skill paths are reported and left untouched.
 
 `CHANGELOG.md` records one-time local migrations and notes that normal
 reconciliation cannot handle. `.workspace-state` stores only the last processed
 changelog ID; it is local and ignored. New setups begin at the latest entry and
 do not replay old migrations.
+
+`.workspace/RELEASELOG.md` records template changes for existing baked
+workspaces. `.workspace-release-state` stores the last processed `rel-NNN` ID;
+it is local and ignored. A new bake baselines it to the newest local entry so
+older releases are not replayed, and explicit sync checks the remote release log
+for newer entries.
 
 ## It keeps private material private
 
@@ -130,6 +139,7 @@ a human-readable summary; follow the linked `SKILL.md` for the actual guidance.
 |---|---|
 | [`workspace_terminal_command_guidance`](./.workspace/Skills/workspace_terminal_command_guidance/SKILL.md) | Ready-to-run local commands when the agent cannot perform the action directly. |
 | [`workspace_changelog`](./.workspace/Skills/workspace_changelog/SKILL.md) | Decide when to add changelog entries and process them during workspace sync or setup. |
+| [`workspace_release_sync`](./.workspace/Skills/workspace_release_sync/SKILL.md) | Check and apply template release updates during explicit workspace sync. |
 | [`workspace_git_conventions`](./.workspace/Skills/workspace_git_conventions/SKILL.md) | Git branches, commits, pull requests, and GitHub workflow. |
 | [`workspace_local_llm`](./.workspace/Skills/workspace_local_llm/SKILL.md) | Set up and use local Ollama inference through OpenCode while keeping cloud providers intact. |
 | [`workspace_opencode_pairing`](./.workspace/Skills/workspace_opencode_pairing/SKILL.md) | OpenCode mobile pairing guidance. |
@@ -168,6 +178,7 @@ title. There are no Jira tickets or `Minor/` prefixes by default.
 ├── .agents/skills/            skills discovered by agent tools
 ├── CHANGELOG.md               one-time workspace migrations and notes
 └── .workspace/
+    ├── RELEASELOG.md          template release entries for baked workspaces
     ├── SETUP.md               first-run setup guide
     ├── WorkspaceSync.md       explicit, manual sync source of truth
     ├── Maps/                  workspace map families
@@ -184,5 +195,6 @@ title. There are no Jira tickets or `Minor/` prefixes by default.
         └── <skill>/SKILL.md   canonical workspace skill instructions
 ```
 
-Local-only state: `.workspace-state` holds the changelog pointer.
-`user-profile.md` is created during the workspace's first run.
+Local-only state: `.workspace-state` holds the changelog pointer and
+`.workspace-release-state` holds the release log pointer. `user-profile.md` is
+created during the workspace's first run.
