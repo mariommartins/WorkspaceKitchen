@@ -1,31 +1,74 @@
-# WorkspaceKitchen Setup
+# WorkspaceKitchen
 
-This is the WorkspaceKitchen repository root entry point and an agent-facing
-guide for creating a user's own baked workspace from this skeleton. Any session
-that loads this file at the workspace root starts this setup immediately,
-without waiting for a separate prompt, and follows the steps in order, asking
-the user for the details each step requires. Setup configures this workspace
-only; it does not install external skills, create remote repositories, run
-background sync, or access live devices.
+This is the WorkspaceKitchen repository root entry point. WorkspaceKitchen is a
+reusable workspace skeleton: users bake their own workspaces from it, and
+maintainers improve the template itself.
+
+At the start of every session in this repository, before anything else, ask the
+user which mode they want:
+
+- **Bake a workspace:** follow [Bake a workspace](#bake-a-workspace).
+- **Maintain WorkspaceKitchen:** follow
+  [Maintain WorkspaceKitchen](#maintain-workspacekitchen).
+
+Do not start either flow until the user picks one.
+
+## Maintain WorkspaceKitchen
+
+Follow `workspace_git_conventions` for any Git operation.
+
+The files outside this `AGENTS.md` and the WorkspaceKitchen section of
+`README.md` are the template that baked workspaces receive. Keep them generic:
+no personal details, user profile, memories, or project checkouts.
+
+- Use the existing workspace skills to change the template:
+  `workspace_skill_creation` for skills, `workspace_map_creation` for maps,
+  `workspace_project_setup` for project setup guidance, and
+  `workspace_documentation_setup` for source guides.
+- When a change should reach existing baked workspaces, add a `rel-NNN` entry
+  to `.workspace/RELEASELOG.md` in the same change, following
+  `workspace_release_sync`. Changes that only matter for new bakes need no
+  entry.
+- Keep the bake flow below in sync with the template: when a change adds,
+  removes, or renames an entry point or skill, update the steps that refer to
+  it.
+- Do not mention `WorkspaceKitchen` in skills or `.workspace/` guides. Write
+  "the workspace" instead, so baking never has to edit them. The only exception
+  is the template repository URL in `workspace_release_sync`.
+
+Do not bake this checkout while maintaining it.
+
+## Bake a workspace
+
+This flow turns a checkout of WorkspaceKitchen into a user's own baked
+workspace. Follow the steps in order, asking the user for the details each step
+requires. It configures this workspace only; it does not install external
+skills, create remote repositories, run background sync, or access live
+devices.
 
 The flow applies whether the workspace stays WorkspaceKitchen, is a fork of an
 existing repository, or is an independent copy with its own repository.
 
-## 1. Confirm the workspace identity
+### 1. Confirm the workspace identity
 
 Ask user for the workspace name first. After they answer, ask for the workspace
 purpose, or what it is for.
 
-Record only details the user confirms; do not invent a name or purpose. Use the
-confirmed name to replace references to `WorkspaceKitchen` in workspace-owned
-files, except this setup guide (`AGENTS.md`) and the release log source URL in
-`.workspace/Skills/workspace_release_sync/SKILL.md`. In `README.md`, remove the
-WorkspaceKitchen template section above the separator, replace the
-`<Workspace Name>` placeholder with the confirmed name, and replace the
-blockquote placeholder with a short description of the confirmed purpose. Do
-not rename the workspace root directory yet; step 9 renames it after setup.
+Record only details the user confirms; do not invent a name or purpose. Apply
+the confirmed name only in these places:
 
-## 2. Confirm Git conventions
+- In `README.md`, remove the WorkspaceKitchen template section above the
+  separator, replace the `<Workspace Name>` placeholders with the confirmed
+  name, and replace the blockquote placeholder with a short description of the
+  confirmed purpose.
+- In `BAKED_AGENTS.md`, replace `WorkspaceKitchen` in the heading and in the
+  first sentence with the confirmed name.
+
+Do not edit skills or `.workspace/` guides for the name. They are written
+without it, and release sync replaces them with template copies. Do not rename
+the workspace root directory yet; step 9 renames it after setup.
+
+### 2. Confirm Git conventions
 
 Explain briefly that the `workspace_git_conventions` skill holds the starting
 Git conventions provided with WorkspaceKitchen: branch naming, commit and PR
@@ -40,7 +83,7 @@ update every reference to it, including `.agents/skills/`, `BAKED_AGENTS.md`,
 `README.md`, and `.workspace/WorkspaceSync.md`. Then move to the destination
 remote.
 
-## 3. Configure the destination Git remote
+### 3. Configure the destination Git remote
 
 Ask the user whether they forked WorkspaceKitchen and want to keep its remote
 Git URL, or want to provide a new URL for the destination Git remote. If it is a
@@ -61,7 +104,7 @@ explicitly asks, except for the final push in step 9. If
 `workspace_git_conventions` remains after step 2, follow it for any Git
 operation.
 
-## 4. Verify workspace entry points
+### 4. Verify workspace entry points
 
 Confirm these files exist:
 
@@ -79,14 +122,14 @@ Confirm these files exist:
 If a tracked file is missing, report it rather than reconstructing or replacing
 it silently.
 
-## 5. Initialize changelog and release state
+### 5. Initialize changelog and release state
 
 Use the `workspace_changelog` skill to initialize the local changelog pointer.
 Use the `workspace_release_sync` skill to initialize `.workspace-release-state`
 to the newest release entry in the local `.workspace/RELEASELOG.md`, or `none`
 when there are no entries.
 
-## 6. Reconcile workspace skills
+### 6. Reconcile workspace skills
 
 Follow the skill list and link checks in `.workspace/WorkspaceSync.md`.
 Skills are not installed from an upstream catalogue: the canonical files are
@@ -94,7 +137,7 @@ already versioned in `.workspace/Skills/`, and `.agents/skills/` contains
 symlinks for discovery. If a link is missing or points somewhere unexpected,
 report it and ask before creating or replacing it.
 
-## 7. Set up local project clones
+### 7. Set up local project clones
 
 Create the ignored `projects/` folder if it does not exist. It holds the local
 project clones; it is not itself a Git repository.
@@ -115,7 +158,7 @@ Never clone a project over an existing directory. If the path exists but is not
 the expected repository, or has local changes, report it and stop for that
 project. Do not make changes inside a project checkout unless the user asks.
 
-## 8. Verify and report
+### 8. Verify and report
 
 Verify the workspace root, workspace identity (name and purpose), destination
 remote and fork or independent setup, changelog and release pointers, each
@@ -127,7 +170,7 @@ placeholders. Report what is ready, skipped, or needs a follow-up, including any
 missing destination remote or missing repository. Do not run project scripts as
 part of workspace setup.
 
-## 9. Finalize the baked workspace
+### 9. Finalize the baked workspace
 
 Complete these steps back-to-back without pausing. Perform steps 2 to 4 in one
 uninterrupted shell command or tool call so no new agent turn starts between the
