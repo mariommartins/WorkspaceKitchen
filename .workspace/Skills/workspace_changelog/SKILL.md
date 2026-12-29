@@ -13,9 +13,6 @@ Use `CHANGELOG.md` only for one-time local changes that normal Git pulls and
 project reconciliation cannot handle. The changelog is not a second record of
 tracked changes.
 
-For template changes that existing baked workspaces should act on, use
-`.workspace/RELEASELOG.md` and the `workspace_release_sync` skill instead.
-
 ## When to add an entry
 
 Add an entry when local residue or a one-time transition needs an explicit
