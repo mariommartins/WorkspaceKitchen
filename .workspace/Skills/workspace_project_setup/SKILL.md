@@ -2,12 +2,12 @@
 name: workspace_project_setup
 description: |
   Use whenever adding, cloning, registering, or setting up a new standalone
-  project checkout under WorkspaceKitchen's `projects/` directory. Trigger even when the
+  project checkout under the workspace's `projects/` directory. Trigger even when the
   user does not mention maps or sync files: this workflow covers the clone,
   safety checks, project map, setup guidance, README, and manual sync manifest.
 ---
 
-# Add a project checkout to WorkspaceKitchen
+# Add a project checkout to the workspace
 
 Use this skill when the user explicitly asks to add a project checkout under
 `projects/`. Treat it as an end-to-end workspace integration, not just a
@@ -89,7 +89,7 @@ workspace-owned locations as applicable:
    avoid adding project details or redundant skill instructions to root
    guidance.
 7. **Ignore policy:** Preserve the existing `projects/` ignore rule. Do not
-   force-add checkout contents to WorkspaceKitchen.
+   force-add checkout contents to the workspace repository.
 
 Do not add a `CHANGELOG.md` entry for workspace changes fully represented by
 tracked Git edits. Use `workspace_changelog` only if there is separate
@@ -104,7 +104,7 @@ Before finishing:
 - Confirm the map index, sync manifest, README, and setup checklist agree on
   the project path and purpose.
 - Confirm `projects/` remains ignored and the new checkout was not staged in
-  the WorkspaceKitchen repository.
+  the workspace repository.
 - Run `git diff --check` and review the full workspace diff.
 - Report the clone state, changed workspace files, and any follow-up needed.
 

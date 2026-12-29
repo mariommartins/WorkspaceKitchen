@@ -1,13 +1,13 @@
 ---
 name: workspace_changelog
 description: |
-  Use whenever deciding whether to add a WorkspaceKitchen CHANGELOG.md entry,
+  Use whenever deciding whether to add a workspace CHANGELOG.md entry,
   writing one, or processing changelog entries during explicit workspace sync
   or first-run setup. Trigger for local-only renames, removals, migrations,
   one-time transitions, and `.workspace-state` pointer handling.
 ---
 
-# WorkspaceKitchen changelog
+# Workspace changelog
 
 Use `CHANGELOG.md` only for one-time local changes that normal Git pulls and
 project reconciliation cannot handle. The changelog is not a second record of
