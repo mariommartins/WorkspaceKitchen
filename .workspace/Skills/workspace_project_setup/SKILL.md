@@ -21,8 +21,8 @@ existing directory.
 
 ## 1. Load only relevant workspace context
 
-1. Follow root `AGENTS.md` and the user's profile. Respect the session sync
-   decision; adding a project is not permission to sync unrelated checkouts.
+1. Follow root `AGENTS.md`. Respect the session sync decision; adding a project
+   is not permission to sync unrelated checkouts.
 2. Read `.workspace/WorkspaceSync.md`, `.workspace/Maps/ProjectMap/MAP.md`,
    the relevant focused project map(s), and the applicable parts of `README.md`
    and `.workspace/SETUP.md`.

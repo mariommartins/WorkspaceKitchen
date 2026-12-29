@@ -1,16 +1,29 @@
 # WorkspaceKitchen
 
-> A reusable workspace skeleton for projects, notes, and records that need a
-> careful paper trail.
->
-> Open the folder with an AI coding tool that reads `AGENTS.md`, then ask for
-> what you need. The agent gets the workspace map and safety rules before it
-> starts poking around.
+This is the reusable workspace skeleton. Copy or fork it and open it with an AI
+coding tool that reads `AGENTS.md`. Root `AGENTS.md` is the setup guide: it asks
+for the workspace name, purpose, Git conventions, destination remote, and
+repositories, then turns the skeleton into a baked workspace ready for its user.
+
+During setup, the agent confirms the workspace identity, asks about Git
+conventions and destination remote, verifies entry points and skills, and sets up
+project checkouts. It then removes this WorkspaceKitchen section from `AGENTS.md`
+and `README.md`, pushes when a remote is configured, and renames the root
+directory to the chosen workspace name.
+
+The section below is the README that the baked workspace will get. When the
+workspace is baked, remove this section and the separator below.
+
+---
+
+# <Workspace Name>
+
+> <One or two sentences about what this workspace is for.>
 
 Some projects need code. Some need a reliable record of what changed, what
 worked, and how to undo it. Some are just notes worth keeping in one place.
-WorkspaceKitchen keeps those things together and gives an agent enough context
-to help without treating every folder like a generic software repository.
+This workspace keeps those things together and gives an agent enough context to
+help without treating every folder like a generic software repository.
 
 ## What you can ask
 
@@ -23,7 +36,7 @@ to help without treating every folder like a generic software repository.
 These are examples, not automated commands. The agent should inspect the
 relevant notes and current state before acting.
 
-## Start Ollama for offline work
+## Start local llm for offline work
 
 Paste this into Terminal and leave it open:
 
@@ -34,7 +47,7 @@ OLLAMA_HOST=127.0.0.1:11434 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_NO_CLOUD=1 "$HOME/
 In OpenCode, choose `ollama/gpt-oss:20b`. Press **Control-C** in Terminal to
 stop Ollama. Web, cloud, and remote tools still need internet.
 
-## A small map before a deep dive
+## How the baked workspace is organized
 
 The root `AGENTS.md` is the entry point. It routes work to a focused map and,
 where needed, project-specific instructions.
@@ -60,11 +73,13 @@ flowchart TD
     class O output
 ```
 
-## What lives here
+## What lives in the baked workspace
 
 | Area | Contents | Start with |
 |---|---|---|
-| `projects/` | Local project checkouts managed by their own repositories and ignored by WorkspaceKitchen. | The relevant focused map in `.workspace/Maps/ProjectMap/MAP.md`. |
+| `AGENTS.md` | Workspace rules and routing. | The entry point for requests. |
+| `.workspace/SETUP.md` | First-run setup guide for the workspace. | Run when `user-profile.md` is missing. |
+| `projects/` | Local project checkouts managed by their own repositories and ignored by the workspace. | The relevant focused map in `.workspace/Maps/ProjectMap/MAP.md`. |
 | `documentation/` | Local source guides that point to authoritative remote materials; the materials stay in their source repositories. | The relevant topic's `source_of_truth.md`, indexed by `.workspace/Maps/ProjectMap/MAP.md`. |
 | `.workspace/Maps/` | Workspace map families for projects, memories, and personas. | The relevant family's `MAP.md`. |
 | `.workspace/Maps/MemoryMap/` | Memory index, guidance, and individual memory files. | The relevant file linked from the [Memory Map](./.workspace/Maps/MemoryMap/MAP.md). |
@@ -74,20 +89,21 @@ flowchart TD
 | `.workspace/Maps/ProjectMap/MAP.md` | Index of the focused project maps. | Use it after root routing points to an area. |
 
 Projects under `projects/` are local checkouts owned by their own repositories
-and ignored by WorkspaceKitchen. Sync is manual and only happens when requested.
-See `.workspace/SETUP.md` for first-run setup and
-`.workspace/WorkspaceSync.md` for the guarded sync procedure.
+and ignored by the workspace. Sync is manual and only happens when requested.
 
-## How workspace setup and sync work
+## How setup and sync work
 
-`AGENTS.md` is the short entry point. If the profile is missing, the agent asks
-before following `.workspace/SETUP.md`. At every session start, it asks whether
-the user wants a sync; no repository is pulled without the user's agreement.
-On yes, the agent follows `.workspace/WorkspaceSync.md`, checks each Git
-working tree and upstream, and uses fast-forward-only pulls. It also checks
-that each `.agents/skills/` link points to the matching canonical skill under
-`.workspace/Skills/`. Dirty or ambiguous checkouts and unexpected skill paths
-are reported and left untouched.
+On first run in this workspace, `AGENTS.md` checks for `user-profile.md`. If it
+is missing, the agent asks before following `.workspace/SETUP.md`, which creates
+the profile, verifies entry points, initializes changelog state, reconciles
+skills, and handles local project clones.
+
+At every session start the workspace agent asks whether the user wants a sync;
+no repository is pulled without the user's agreement. On yes, the agent follows
+`.workspace/WorkspaceSync.md`, checks each Git working tree and upstream, and
+uses fast-forward-only pulls. It also checks that each `.agents/skills/` link
+points to the matching canonical skill under `.workspace/Skills/`. Dirty or
+ambiguous checkouts and unexpected skill paths are reported and left untouched.
 
 `CHANGELOG.md` records one-time local migrations and notes that normal
 reconciliation cannot handle. `.workspace-state` stores only the last processed
@@ -107,7 +123,7 @@ covers creating, updating, and storing them safely.
 
 The canonical skill files live under `.workspace/Skills/`; `.agents/skills/`
 contains symlinks so compatible tools can discover them. This overview is just
-a human-readable summary—follow the linked `SKILL.md` for the actual guidance.
+a human-readable summary; follow the linked `SKILL.md` for the actual guidance.
 
 | Skill | Use it for |
 |---|---|
@@ -122,33 +138,36 @@ a human-readable summary—follow the linked `SKILL.md` for the actual guidance.
 | [`workspace_project_setup`](./.workspace/Skills/workspace_project_setup/SKILL.md) | Add and register project checkouts under `projects/`, including their workspace maps and sync guidance. |
 | [`workspace_documentation_setup`](./.workspace/Skills/workspace_documentation_setup/SKILL.md) | Add local guides that route to authoritative remote sources under `documentation/`. |
 | [`workspace_skill_troubleshooting`](./.workspace/Skills/workspace_skill_troubleshooting/SKILL.md) | Report skill failures and troubleshoot or update procedures with user consent. |
-| [`workspace_skill_creation`](./.workspace/Skills/workspace_skill_creation/SKILL.md) | Create and maintain skills using WorkspaceKitchen's structure and registration. |
+| [`workspace_skill_creation`](./.workspace/Skills/workspace_skill_creation/SKILL.md) | Create and maintain skills using this workspace's structure and registration. |
 
 Manual sync checks the discoverable links; it does not install global or
 external skill catalogues.
 
 ## Git and pull requests
 
-Branch, commit, and PR conventions are documented in
-[`workspace_git_conventions`](./.workspace/Skills/workspace_git_conventions/SKILL.md).
-In short, each work item gets a three-digit counter, and the same counter is
-used by its branch, commits, and PR title. There are no Jira tickets or
-`Minor/` prefixes here.
+This workspace starts with the
+[`workspace_git_conventions`](./.workspace/Skills/workspace_git_conventions/SKILL.md)
+skill, and setup asks whether to keep or replace it. The default conventions
+give each work item a three-digit counter, used by its branch, commits, and PR
+title. There are no Jira tickets or `Minor/` prefixes by default.
 
 ## Repository layout
 
 ```text
-WorkspaceKitchen/
+<Workspace Name>/
 ├── AGENTS.md                  workspace rules and routing
 ├── CLAUDE.md                  pointer to AGENTS.md
 ├── README.md                  this overview
 ├── user-profile.md            user's role and personal-work preferences
 ├── projects/                  ignored local project checkouts
-├── documentation/<topic>/     source guides and remote links
+│   └── <project>/             project checkout managed by its own repository
+├── documentation/             source guides and remote links
+│   └── <topic>/
+│       └── source_of_truth.md canonical source guide
 ├── .agents/skills/            skills discovered by agent tools
 ├── CHANGELOG.md               one-time workspace migrations and notes
 └── .workspace/
-    ├── SETUP.md               confirmed first-run setup
+    ├── SETUP.md               first-run setup guide
     ├── WorkspaceSync.md       explicit, manual sync source of truth
     ├── Maps/                  workspace map families
     │   ├── ProjectMap/        map index for projects/ areas
@@ -165,15 +184,4 @@ WorkspaceKitchen/
 ```
 
 Local-only state: `.workspace-state` holds the changelog pointer.
-
-## Improving it
-
-Keep the root `AGENTS.md` short. Put detailed project instructions in their
-canonical project files, and update pointers when a project moves or an area is
-added. Do not copy the same detailed information into maps or the README. For
-Git workflow changes, edit the canonical skill in
-`.workspace/Skills/workspace_git_conventions/`; its `.agents/skills/` symlink
-provides discovery.
-
-The `projects/` directory is ignored by WorkspaceKitchen. Clone or sync a project
-there only when explicitly requested; see `.workspace/WorkspaceSync.md`.
+`user-profile.md` is created during the workspace's first run.

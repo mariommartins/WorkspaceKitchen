@@ -1,7 +1,7 @@
-# WorkspaceKitchen Setup
+# Workspace Setup
 
 This is an agent-facing guide for first-run setup. Do not execute it until
-user confirms setup. It configures WorkspaceKitchen only; it does not install
+user confirms setup. It configures this workspace only; it does not install
 external skills, run background sync, or access live devices.
 
 ## 1. Confirm the profile
