@@ -63,7 +63,8 @@ If the pointer is `none`, read the whole log.
 
 Entries are newest first in `.workspace/RELEASELOG.md`. Always add a new entry
 at the top, directly under `## Entries`, because sync reads only the top
-heading to find the newest entry. Use the next
+heading to find the newest entry. Remove the `_No entries yet._` placeholder
+when adding the first entry. Use the next
 monotonically increasing `rel-NNN` ID after the largest existing ID, zero-padded
 to three digits. Start with `rel-001` when there are no entries. Use the current
 date in `YYYY-MM-DD` format.
