@@ -5,6 +5,13 @@ how to add or process entries, use the `workspace_release_sync` skill.
 
 ## Entries
 
+### `rel-004` — 2026-12-30 — replace
+
+- **Type:** replace
+- **Paths:** `.workspace/Skills/workspace_release_sync/SKILL.md`
+- **Summary:** Sync reads only the top heading to check for updates and only
+  the entries newer than the pointer, and clones the template only when behind.
+
 ### `rel-003` — 2026-12-29 — edit
 
 - **Type:** edit

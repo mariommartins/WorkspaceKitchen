@@ -24,18 +24,46 @@ Keep this source when baking a workspace unless the user asks to use a
 different template. It points to the template, not the baked workspace
 repository.
 
-Read the release log and template files from a shallow clone in a temporary
-directory outside the workspace:
+Download only the release log first, into a temporary directory outside the
+workspace:
 
 ```sh
-git clone --depth 1 https://github.com/mariommartins/WorkspaceKitchen.git <temporary-directory>
+curl -fsSL https://raw.githubusercontent.com/mariommartins/WorkspaceKitchen/main/.workspace/RELEASELOG.md -o <temporary-directory>/RELEASELOG.md
 ```
 
-Remove the temporary clone when the sync finishes.
+Clone the template only when there are entries to process, because those need
+template copies:
+
+```sh
+git clone --depth 1 https://github.com/mariommartins/WorkspaceKitchen.git <temporary-directory>/template
+```
+
+Remove the temporary directory when the sync finishes.
+
+## Reading the log
+
+The log grows with every release, so never read the whole file to check for
+updates. Entries are newest first, so the top heading tells whether the
+workspace is behind:
+
+```sh
+grep -m1 -o '^### `rel-[0-9]*`' <log-file>
+```
+
+Read only the entries newer than the pointer. This prints the log down to the
+pointer's heading and stops there:
+
+```sh
+grep -q '^### `rel-NNN`' <log-file> && sed '/^### `rel-NNN`/,$d' <log-file>
+```
+
+If the pointer is `none`, read the whole log.
 
 ## Release entry format
 
-Entries are newest first in `.workspace/RELEASELOG.md`. Use the next
+Entries are newest first in `.workspace/RELEASELOG.md`. Always add a new entry
+at the top, directly under `## Entries`, because sync reads only the top
+heading to find the newest entry. Use the next
 monotonically increasing `rel-NNN` ID after the largest existing ID, zero-padded
 to three digits. Start with `rel-001` when there are no entries. Use the current
 date in `YYYY-MM-DD` format.
@@ -94,18 +122,23 @@ Use `release_pointer=none` when there are no entries. Never commit this file.
 ## Sync and baseline flow
 
 1. Read `.workspace-release-state`.
-2. If it is missing or empty, initialize the pointer to the newest entry ID in
+2. If it is missing or empty, initialize the pointer to the top heading's ID in
    the local `.workspace/RELEASELOG.md`, or `none` when there are no entries,
    and stop. This establishes a baseline and does not replay older entries.
-3. Clone the template source. If the clone fails or its
-   `.workspace/RELEASELOG.md` is not a valid release log, report the failure and
-   stop without changing files.
-4. If the log has no entries and the pointer already exists, leave the pointer
-   unchanged and report that there is nothing to process.
-5. If the pointer is `none`, consider all entries in ascending numeric order.
-   Otherwise consider only entries with IDs newer than the pointer, also in
-   ascending order.
-6. Process each entry by type, asking for confirmation before changing local
+3. Download the template release log. If the download fails or the file does
+   not start with `# Workspace Release Log`, report the failure and stop
+   without changing files.
+4. Read only the top heading. If the log has no entries, or the top ID equals
+   the pointer, report that the workspace is up to date and stop. Do not clone
+   the template. If the top ID is older than the pointer, report the mismatch
+   and stop.
+5. Read only the entries newer than the pointer, as described in
+   [Reading the log](#reading-the-log). If the pointer's heading is not in the
+   log, report it and stop instead of reading the whole file. Process the
+   entries in ascending numeric order.
+6. Clone the template. If the clone fails, report it and stop without changing
+   files.
+7. Process each entry by type, asking for confirmation before changing local
    files:
    - **note:** report it.
    - **replace:** for each path, compare the local copy with the template copy.
@@ -123,14 +156,15 @@ Use `release_pointer=none` when there are no entries. Never commit this file.
      already exists, skip the entry and report it.
    - **edit:** apply the described change to the local file, keeping its local
      content. If the change does not fit the file, skip the entry and report it.
-7. Template copies come from the template's `main` at sync time and may already
+8. Template copies come from the template's `main` at sync time and may already
    include later entries. That is expected: those later entries then find
    nothing left to change.
-8. Do not run scripts or commands from a release entry automatically.
-9. After each entry, advance `release_pointer` to its ID whether the action was
-   applied, declined, failed, skipped, or only shown. Do not write a timestamp.
-10. Remove the temporary clone and report a concise summary of entries checked,
-    applied, declined, skipped, failed, and any follow-up needed.
+9. If an entry replaces this skill, reread it before processing the next entry.
+10. Do not run scripts or commands from a release entry automatically.
+11. After each entry, advance `release_pointer` to its ID whether the action was
+    applied, declined, failed, skipped, or only shown. Do not write a timestamp.
+12. Remove the temporary directory and report a concise summary of entries
+    checked, applied, declined, skipped, failed, and any follow-up needed.
 
 Never force changes over local files, and never run release sync on a timer or
 in the background.
