@@ -52,8 +52,14 @@ separate.
 
 ## 5. Reconcile workspace skills
 
-The canonical skill source is `.workspace/Skills/`. These are workspace skills
-already versioned here, not baseline skills to install from another repository:
+Workspace skills live in two packages under `.workspace/Skills/`:
+
+- `core/` — skills provided by the template, replaced by template releases.
+- `custom/` — skills the workspace adds for itself; template releases never
+  touch it. Its `README.md` explains the layout.
+
+These are workspace skills already versioned here, not baseline skills to
+install from another repository. Expected core skills:
 
 - `workspace_git_conventions` — Git and GitHub workflow
 - `workspace_local_llm` — local LLM inference through Ollama in OpenCode
@@ -73,10 +79,11 @@ already versioned here, not baseline skills to install from another repository:
 - `workspace_skill_creation` — create, register, and verify workspace
   skills
 
-For each expected skill, confirm `.workspace/Skills/<name>/SKILL.md` exists and
-that `.agents/skills/<name>` is a symlink to the canonical directory. The
-expected relative link target from `.agents/skills/` is
-`../../.workspace/Skills/<name>`.
+For each expected core skill, confirm `.workspace/Skills/core/<name>/SKILL.md`
+exists and that `.agents/skills/<name>` is a symlink to the canonical
+directory. The expected relative link target from `.agents/skills/` is
+`../../.workspace/Skills/core/<name>` for core skills and
+`../../.workspace/Skills/custom/<name>` for custom skills.
 
 - If the link is correct, leave it in place.
 - If it is missing, announce the proposed link and ask before creating it

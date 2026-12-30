@@ -2,7 +2,9 @@
 
 This is the WorkspaceKitchen repository. The Git workflow for this repository is documented in `.agents/skills/workspace_git_conventions/SKILL.md`.
 
-Workspace skills are stored canonically in `.workspace/Skills/` and exposed to
+Workspace skills are stored canonically in `.workspace/Skills/core/` (provided
+by the template) and `.workspace/Skills/custom/` (added by the workspace), and
+exposed to
 compatible agent tools by symlinks under `.agents/skills/`. Reconcile them only
 through the explicit manual flow in `.workspace/WorkspaceSync.md`.
 
@@ -65,7 +67,8 @@ Use these to route the request, then read `.workspace/Maps/ProjectMap/MAP.md` fo
 
 ## On-Demand Docs
 
-- `.workspace/Skills/` — canonical workspace skill content; `.agents/skills/`
+- `.workspace/Skills/` — canonical workspace skill content, split into `core/`
+  (template-provided) and `custom/` (workspace-added); `.agents/skills/`
   contains its discoverable links.
 - `CHANGELOG.md` — storage for one-time local migration entries.
 

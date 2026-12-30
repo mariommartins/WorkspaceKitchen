@@ -10,8 +10,8 @@ description: |
 
 # Create and maintain workspace skills
 
-Use this skill for skills stored in the workspace's `.workspace/Skills/` directory.
-The general `skill-creator` skill covers skill design and evaluation; this skill
+Use this skill for skills stored in the workspace's `.workspace/Skills/`
+packages. The general `skill-creator` skill covers skill design and evaluation; this skill
 adds the workspace-specific workflow so new skills are discoverable, registered,
 and consistent with the repository.
 
@@ -32,11 +32,12 @@ and consistent with the repository.
 
 ## 2. Draft the canonical skill
 
-Create the skill at:
+Create the skill in the right package:
 
-```text
-.workspace/Skills/<skill_name>/SKILL.md
-```
+- `.workspace/Skills/custom/<skill_name>/SKILL.md` in a baked workspace —
+  `custom/` is workspace-owned and template releases never touch it.
+- `.workspace/Skills/core/<skill_name>/SKILL.md` only when maintaining the
+  template itself, so the skill ships to baked workspaces.
 
 - Match the directory name and YAML `name` exactly. Use a unique lowercase
   identifier with underscores.
@@ -58,7 +59,7 @@ Create the skill at:
 Use a structure suited to the task, usually:
 
 ```text
-.workspace/Skills/<skill_name>/
+.workspace/Skills/<package>/<skill_name>/
 ├── SKILL.md
 └── <optional references, scripts, or evals>
 ```
@@ -68,10 +69,12 @@ Use a structure suited to the task, usually:
 For a new skill or a rename:
 
 1. Add `.agents/skills/<skill_name>` as a symlink to
-   `../../.workspace/Skills/<skill_name>`. Check the destination first; never
+   `../../.workspace/Skills/<package>/<skill_name>`, matching the package the
+   skill lives in. Check the destination first; never
    overwrite a regular file, directory, or unexpected symlink.
-2. Add the skill to the expected-skill list in `.workspace/WorkspaceSync.md`.
-   Keep the list description concise and checkable.
+2. Add a core skill to the expected-skill list in `.workspace/WorkspaceSync.md`.
+   Custom skills are workspace-owned: list them there only when the workspace
+   wants them reconciled during sync.
 3. Add a matching row to the README's `Agent skills` table, linking to the
    canonical `SKILL.md`.
 4. For a rename, remove the old registry entry, README row, and discovery
