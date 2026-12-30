@@ -2,13 +2,13 @@
 name: workspace_documentation_setup
 description: |
   Use whenever adding or organizing a new topic, source guide, or source-of-truth
-  entry under WorkspaceKitchen's `documentation/` directory. Trigger for requests to keep a
+  entry under the workspace's `documentation/` directory. Trigger for requests to keep a
   local index of authoritative remote materials, including Google Drive,
   documents, websites, and external repositories, and integrate it into the
   workspace maps and overview.
 ---
 
-# Add a documentation entry to WorkspaceKitchen
+# Add a documentation entry to the workspace
 
 Use this skill when the user wants a new topic or source guide under
 `documentation/`. Treat it as a complete workspace-routing task: create a concise
@@ -33,7 +33,7 @@ use the Memory Map and its guidance.
 4. Clarify privacy boundaries if the material may contain personal, recruiting,
    financial, or otherwise sensitive information. Keep only the minimum local
    context needed to route to it. Do not copy remote contents or secrets into
-   WorkspaceKitchen unless the user specifically asks and the content is appropriate to
+   the workspace unless the user specifically asks and the content is appropriate to
    store here.
 
 ## 2. Create the local guide

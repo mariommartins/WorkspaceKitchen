@@ -3,7 +3,7 @@ name: workspace_local_llm
 description: Set up and operate a local Ollama model through OpenCode while keeping existing cloud providers intact. Use whenever the user asks about Ollama, local LLMs, offline model use, adding a local model to OpenCode, starting or stopping Ollama, or checking whether local inference is working.
 ---
 
-# WorkspaceKitchen Local LLM
+# Workspace Local LLM
 
 Help the user use local inference as an optional OpenCode provider. Prefer
 OpenCode's built-in Ollama provider and Ollama's localhost API. Do not replace
@@ -60,7 +60,7 @@ download or context size.
 
 ## Choose and install a model
 
-For WorkspaceKitchen's general assistant and reasoning use, start with **`gpt-oss:20b`**
+For this workspace's general assistant and reasoning use, start with **`gpt-oss:20b`**
 when the current machine has enough memory headroom. It is the initial
 recommendation, not a guarantee that it fits every device. Verify the current
 tag, download size, and documented capabilities in the official Ollama Library
@@ -213,7 +213,7 @@ simple English prompt, a Brazilian Portuguese prompt, and a multi-step
 instruction. Then test a synthetic temporary file with a safe read and edit,
 and verify the result independently.
 
-Test skill discovery using a relevant local WorkspaceKitchen skill. Only test memory
+Test skill discovery using a relevant local workspace skill. Only test memory
 retrieval after confirming the request is going to the local model; do not send
 memory contents to a cloud provider. Check OpenCode logs for invalid tool names
 or failed calls. If the model invents unavailable tools or cannot safely

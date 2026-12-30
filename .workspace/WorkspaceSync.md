@@ -1,12 +1,12 @@
 # Workspace Sync
 
-This file is the source of truth for explicit, manual sync. WorkspaceKitchen has
+This file is the source of truth for explicit, manual sync. The workspace has
 no session-start sync, time gate, timer, or background job. Run these steps
 only when user asks to sync the workspace or a named project.
 
-## 1. Pull WorkspaceKitchen
+## 1. Pull the workspace
 
-For an explicit request to sync the workspace, inspect the WorkspaceKitchen repository
+For an explicit request to sync the workspace, inspect the workspace repository
 with `git status --short --branch`.
 
 - If it is dirty, detached, has no upstream, or has diverged, report the state
@@ -15,8 +15,8 @@ with `git status --short --branch`.
 - If the pull changed tracked files, reread `AGENTS.md`,
   `.workspace/WorkspaceSync.md`, and `CHANGELOG.md` before continuing.
 
-If user asked to sync only a specific project, do not pull WorkspaceKitchen
-itself.
+If user asked to sync only a specific project, do not pull the workspace
+repository itself.
 
 ## 2. Process changelog entries
 
@@ -70,7 +70,7 @@ already versioned here, not baseline skills to install from another repository:
 - `workspace_memory_creation` — create, update, and safely store memories
 - `workspace_skill_troubleshooting` — report failures and investigate or
   fix stale skill procedures with user consent
-- `workspace_skill_creation` — create, register, and verify WorkspaceKitchen
+- `workspace_skill_creation` — create, register, and verify workspace
   skills
 
 For each expected skill, confirm `.workspace/Skills/<name>/SKILL.md` exists and

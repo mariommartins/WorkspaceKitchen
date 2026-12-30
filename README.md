@@ -1,11 +1,12 @@
 # WorkspaceKitchen
 
 This is the reusable workspace skeleton. Copy or fork it and open it with an AI
-coding tool that reads `AGENTS.md`. Root `AGENTS.md` is the setup guide: it asks
-for the workspace name, purpose, Git conventions, destination remote, and
-repositories, then turns the skeleton into a baked workspace ready for its user.
+coding tool that reads `AGENTS.md`. Root `AGENTS.md` asks whether you want to
+bake a workspace or maintain WorkspaceKitchen itself. Baking asks for the
+workspace name, purpose, Git conventions, destination remote, and repositories,
+then turns the skeleton into a baked workspace ready for its user.
 
-During setup, the agent confirms the workspace identity, asks about Git
+During the bake, the agent confirms the workspace identity, asks about Git
 conventions and destination remote, verifies entry points and skills, and sets up
 project checkouts. It removes this WorkspaceKitchen section from `README.md`. At
 the end of setup, it replaces the setup `AGENTS.md` with `BAKED_AGENTS.md`,

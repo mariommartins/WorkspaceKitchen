@@ -2,17 +2,17 @@
 name: workspace_skill_creation
 description: |
   Use whenever the user asks to create, add, rename, or substantially revise a
-  skill in WorkspaceKitchen, or asks how to make a workspace skill.
+  skill in this workspace, or asks how to make a workspace skill.
   Trigger even when they describe a reusable agent workflow without saying
   “skill.” Use the general skill-creator workflow for drafting and evaluation,
-  and this skill for WorkspaceKitchen-specific structure, registration, and verification.
+  and this skill for workspace-specific structure, registration, and verification.
 ---
 
-# Create and maintain WorkspaceKitchen skills
+# Create and maintain workspace skills
 
-Use this skill for skills stored in WorkspaceKitchen's `.workspace/Skills/` directory.
+Use this skill for skills stored in the workspace's `.workspace/Skills/` directory.
 The general `skill-creator` skill covers skill design and evaluation; this skill
-adds the WorkspaceKitchen-specific workflow so new skills are discoverable, registered,
+adds the workspace-specific workflow so new skills are discoverable, registered,
 and consistent with the repository.
 
 ## 1. Understand the need
@@ -40,7 +40,7 @@ Create the skill at:
 
 - Match the directory name and YAML `name` exactly. Use a unique lowercase
   identifier with underscores.
-- For workflows specifically about maintaining WorkspaceKitchen, use the
+- For workflows specifically about maintaining the workspace, use the
   `workspace_` prefix. Do not rename unrelated skills solely to make
   their names uniform.
 - Put trigger conditions and use cases in the frontmatter `description`, since
@@ -76,7 +76,7 @@ For a new skill or a rename:
    canonical `SKILL.md`.
 4. For a rename, remove the old registry entry, README row, and discovery
    symlink only after confirming they point to the skill being renamed. Search
-   WorkspaceKitchen for stale names and paths.
+   the workspace for stale names and paths.
 5. Do not add a generic skill pointer to root `AGENTS.md`. Add routing there
    only when a trigger cannot be discovered from the skill description or the
    workspace's normal routing requires it.

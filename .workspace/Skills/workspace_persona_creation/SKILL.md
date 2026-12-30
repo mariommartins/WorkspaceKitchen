@@ -2,7 +2,7 @@
 name: workspace_persona_creation
 description: |
   Use whenever creating, adding, renaming, or substantially editing a
-  WorkspaceKitchen persona. Trigger for requests to define an agent voice, activation name,
+  workspace persona. Trigger for requests to define an agent voice, activation name,
   persona mode, or named character behavior, even when the user does not mention
   the Persona Map or workspace routing.
 ---

@@ -1,16 +1,16 @@
 ---
 name: workspace_git_conventions
 description: |
-  Git, branch, commit and GitHub pull request conventions for the WorkspaceKitchen repository.
+  Git, branch, commit and GitHub pull request conventions for this workspace repository.
   Use before creating or renaming a branch, committing,
   amending or rebasing, pushing, opening or editing a PR, or reviewing a PR.
   Trigger on requests about branch names, commit messages, PR titles or
   descriptions, GitHub workflow, merge strategy, or review feedback.
 ---
 
-# WorkspaceKitchen Git Conventions
+# Workspace Git Conventions
 
-These are conventions for the WorkspaceKitchen repository. It has no Jira dependency and does
+These are conventions for this workspace repository. It has no Jira dependency and does
 not use a `Minor/` prefix.
 
 ## Repository facts
