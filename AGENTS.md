@@ -77,7 +77,7 @@ rules.
 
 Ask the user whether to keep these conventions or set their own. If they want
 their own, ask for their rules and update the
-`.workspace/Skills/workspace_git_conventions/SKILL.md` skill to match them, or
+`.workspace/Skills/core/workspace_git_conventions/SKILL.md` skill to match them, or
 remove the skill if they do not want one. When the skill is removed or renamed,
 update every reference to it, including `.agents/skills/`, `BAKED_AGENTS.md`,
 `README.md`, and `.workspace/WorkspaceSync.md`. Then move to the destination
@@ -133,7 +133,7 @@ when there are no entries.
 
 Follow the skill list and link checks in `.workspace/WorkspaceSync.md`.
 Skills are not installed from an upstream catalogue: the canonical files are
-already versioned in `.workspace/Skills/`, and `.agents/skills/` contains
+already versioned in `.workspace/Skills/core/`, and `.agents/skills/` contains
 symlinks for discovery. If a link is missing or points somewhere unexpected,
 report it and ask before creating or replacing it.
 

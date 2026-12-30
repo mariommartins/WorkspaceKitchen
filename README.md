@@ -60,7 +60,7 @@ flowchart TD
     A --> M[".workspace/Maps/ProjectMap/MAP.md<br/>area index"]
     A --> MEM[".workspace/Maps/MemoryMap/MAP.md<br/>memory index and rules"]
     A --> S[".agents/skills/<br/>task-specific agent skills"]
-    S --> G[".workspace/Skills/<br/>canonical workspace skill content"]
+    S --> G[".workspace/Skills/<br/>core and custom skill packages"]
     M --> R["Read relevant guidance<br/>before proposing or running changes"]
     MEM --> R
     R --> O(["Useful answer or scoped change"])
@@ -88,7 +88,7 @@ flowchart TD
 | `.workspace/Maps/MemoryMap/` | Memory index, guidance, and individual memory files. | The relevant file linked from the [Memory Map](./.workspace/Maps/MemoryMap/MAP.md). |
 | `.workspace/Maps/PersonaMap/` | Persona index and individual persona instructions. | The persona file selected in `MAP.md`. |
 | `.agents/skills/` | Skills discovered by compatible agent tools, including local helper scripts and links to canonical skill content. | The skill relevant to the request. |
-| `.workspace/Skills/` | Canonical content for workspace skills that are also linked under `.agents/skills/`. | The relevant `SKILL.md`. |
+| `.workspace/Skills/` | Canonical content for workspace skills linked under `.agents/skills/`: `core/` is provided by the template, `custom/` is added by the workspace. | The relevant `SKILL.md`. |
 | `.workspace/Maps/ProjectMap/MAP.md` | Index of the focused project maps. | Use it after root routing points to an area. |
 
 Projects under `projects/` are local checkouts owned by their own repositories
@@ -105,7 +105,8 @@ At every session start the workspace agent asks whether the user wants a sync;
 no repository is pulled without the user's agreement. On yes, the agent follows
 `.workspace/WorkspaceSync.md`, checks each Git working tree and upstream, and
 uses fast-forward-only pulls. It also checks that each `.agents/skills/` link
-points to the matching canonical skill under `.workspace/Skills/` and uses
+points to the matching canonical skill under `.workspace/Skills/core/` or
+`.workspace/Skills/custom/` and uses
 `workspace_release_sync` to check the template release log, asking before
 applying any new release actions. Dirty or ambiguous checkouts and unexpected
 skill paths are reported and left untouched.
@@ -127,30 +128,31 @@ Keep materials in their source repositories and do not duplicate them here.
 
 The [Memory Map](./.workspace/Maps/MemoryMap/MAP.md) indexes version-controlled
 memories; the
-[memory skill](./.workspace/Skills/workspace_memory_creation/SKILL.md)
+[memory skill](./.workspace/Skills/core/workspace_memory_creation/SKILL.md)
 covers creating, updating, and storing them safely.
 
 ## Agent skills
 
-The canonical skill files live under `.workspace/Skills/`; `.agents/skills/`
+The canonical skill files live under `.workspace/Skills/`: template-provided
+skills in `core/`, workspace-added skills in `custom/`; `.agents/skills/`
 contains symlinks so compatible tools can discover them. This overview is just
 a human-readable summary; follow the linked `SKILL.md` for the actual guidance.
 
 | Skill | Use it for |
 |---|---|
-| [`workspace_terminal_command_guidance`](./.workspace/Skills/workspace_terminal_command_guidance/SKILL.md) | Ready-to-run local commands when the agent cannot perform the action directly. |
-| [`workspace_changelog`](./.workspace/Skills/workspace_changelog/SKILL.md) | Decide when to add changelog entries and process them during workspace sync or setup. |
-| [`workspace_release_sync`](./.workspace/Skills/workspace_release_sync/SKILL.md) | Check and apply template release updates during explicit workspace sync. |
-| [`workspace_git_conventions`](./.workspace/Skills/workspace_git_conventions/SKILL.md) | Git branches, commits, pull requests, and GitHub workflow. |
-| [`workspace_local_llm`](./.workspace/Skills/workspace_local_llm/SKILL.md) | Set up and use local Ollama inference through OpenCode while keeping cloud providers intact. |
-| [`workspace_opencode_pairing`](./.workspace/Skills/workspace_opencode_pairing/SKILL.md) | OpenCode mobile pairing guidance. |
-| [`workspace_map_creation`](./.workspace/Skills/workspace_map_creation/SKILL.md) | Create and maintain workspace map families and their routing. |
-| [`workspace_memory_creation`](./.workspace/Skills/workspace_memory_creation/SKILL.md) | Create, update, and safely store memories. |
-| [`workspace_persona_creation`](./.workspace/Skills/workspace_persona_creation/SKILL.md) | Create and maintain named personas and their activation routing. |
-| [`workspace_project_setup`](./.workspace/Skills/workspace_project_setup/SKILL.md) | Add and register project checkouts under `projects/`, including their workspace maps and sync guidance. |
-| [`workspace_documentation_setup`](./.workspace/Skills/workspace_documentation_setup/SKILL.md) | Add local guides that route to authoritative remote sources under `documentation/`. |
-| [`workspace_skill_troubleshooting`](./.workspace/Skills/workspace_skill_troubleshooting/SKILL.md) | Report skill failures and troubleshoot or update procedures with user consent. |
-| [`workspace_skill_creation`](./.workspace/Skills/workspace_skill_creation/SKILL.md) | Create and maintain skills using this workspace's structure and registration. |
+| [`workspace_terminal_command_guidance`](./.workspace/Skills/core/workspace_terminal_command_guidance/SKILL.md) | Ready-to-run local commands when the agent cannot perform the action directly. |
+| [`workspace_changelog`](./.workspace/Skills/core/workspace_changelog/SKILL.md) | Decide when to add changelog entries and process them during workspace sync or setup. |
+| [`workspace_release_sync`](./.workspace/Skills/core/workspace_release_sync/SKILL.md) | Check and apply template release updates during explicit workspace sync. |
+| [`workspace_git_conventions`](./.workspace/Skills/core/workspace_git_conventions/SKILL.md) | Git branches, commits, pull requests, and GitHub workflow. |
+| [`workspace_local_llm`](./.workspace/Skills/core/workspace_local_llm/SKILL.md) | Set up and use local Ollama inference through OpenCode while keeping cloud providers intact. |
+| [`workspace_opencode_pairing`](./.workspace/Skills/core/workspace_opencode_pairing/SKILL.md) | OpenCode mobile pairing guidance. |
+| [`workspace_map_creation`](./.workspace/Skills/core/workspace_map_creation/SKILL.md) | Create and maintain workspace map families and their routing. |
+| [`workspace_memory_creation`](./.workspace/Skills/core/workspace_memory_creation/SKILL.md) | Create, update, and safely store memories. |
+| [`workspace_persona_creation`](./.workspace/Skills/core/workspace_persona_creation/SKILL.md) | Create and maintain named personas and their activation routing. |
+| [`workspace_project_setup`](./.workspace/Skills/core/workspace_project_setup/SKILL.md) | Add and register project checkouts under `projects/`, including their workspace maps and sync guidance. |
+| [`workspace_documentation_setup`](./.workspace/Skills/core/workspace_documentation_setup/SKILL.md) | Add local guides that route to authoritative remote sources under `documentation/`. |
+| [`workspace_skill_troubleshooting`](./.workspace/Skills/core/workspace_skill_troubleshooting/SKILL.md) | Report skill failures and troubleshoot or update procedures with user consent. |
+| [`workspace_skill_creation`](./.workspace/Skills/core/workspace_skill_creation/SKILL.md) | Create and maintain skills using this workspace's structure and registration. |
 
 Manual sync checks the discoverable links; it does not install global or
 external skill catalogues.
@@ -158,7 +160,7 @@ external skill catalogues.
 ## Git and pull requests
 
 This workspace starts with the
-[`workspace_git_conventions`](./.workspace/Skills/workspace_git_conventions/SKILL.md)
+[`workspace_git_conventions`](./.workspace/Skills/core/workspace_git_conventions/SKILL.md)
 skill, and setup asks whether to keep or replace it. The default conventions
 give each work item a three-digit counter, used by its branch, commits, and PR
 title. There are no Jira tickets or `Minor/` prefixes by default.

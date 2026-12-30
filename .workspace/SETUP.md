@@ -60,7 +60,7 @@ stop there.
 
 Follow the skill list and link checks in `.workspace/WorkspaceSync.md`.
 Skills are not installed from an upstream catalogue: the canonical files are
-already versioned in `.workspace/Skills/`, and `.agents/skills/` contains
+already versioned in `.workspace/Skills/core/`, and `.agents/skills/` contains
 symlinks for discovery. If a link is missing or points somewhere unexpected,
 report it and ask before creating or replacing it.
 

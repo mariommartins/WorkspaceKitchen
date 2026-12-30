@@ -145,7 +145,7 @@ Use when the phone and the Mac are on the same network — home Wi-Fi, a phone h
 7. Start the keep-awake, so the Mac does not idle-sleep out from under the pairing:
 
    ```bash
-   SKILLDIR="$PWD/.workspace/Skills/workspace_opencode_pairing"   # run from the workspace root
+   SKILLDIR="$PWD/.workspace/Skills/core/workspace_opencode_pairing"   # run from the workspace root
    pgrep -f 'pairing-keepawake\.sh( [0-9]+)?$' >/dev/null || \
      nohup "$SKILLDIR/scripts/pairing-keepawake.sh" >/dev/null 2>&1 &!
    ```
