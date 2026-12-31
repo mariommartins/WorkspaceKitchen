@@ -104,6 +104,10 @@ explicitly asks, except for the final push in step 9. If
 `workspace_git_conventions` remains after step 2, follow it for any Git
 operation.
 
+Offer to create `.github/CODEOWNERS` naming the maintainer's GitHub handle
+(for example `* @<handle>`), so pull request reviews are requested from day
+one. Create it only on confirmation.
+
 ### 4. Verify workspace entry points
 
 Confirm these files exist:
