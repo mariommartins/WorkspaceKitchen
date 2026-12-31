@@ -12,16 +12,17 @@ description: |
 
 When a user asks for an action the agent cannot complete directly, prefer a
 ready-to-run terminal command that lets the user perform the action locally.
-The goal is to make the user's part copy, paste, and execute, with any needed
-interactive input handled by the command itself.
+The goal is to make the user's part copy, paste, and execute, with any
+needed interactive input handled by the command itself.
 
 ## Before writing a command
 
 - First check whether the action can be completed directly with available
   tools. Do not shift work to the user just because a command is convenient.
-- Identify the exact operation, target, prerequisites, and likely side effects.
-- Keep the command scoped to the requested target. Preserve unrelated settings
-  and data.
+- Identify the exact operation, target, prerequisites, and likely side
+  effects.
+- Keep the command scoped to the requested target. Preserve unrelated
+  settings and data.
 - For an ambiguous target, missing prerequisite, or consequential action,
   clarify or explain the choice before producing a command.
 - Never ask the user to paste passwords, API keys, OAuth secrets, tokens, or
@@ -31,15 +32,16 @@ interactive input handled by the command itself.
 
 - Prefer one complete command or script the user can copy and run in one go.
 - Prompt for sensitive values at runtime using a hidden-input mechanism:
-  Python's `getpass`, `read -rs` in bash or zsh, or `Read-Host -AsSecureString`
-  in PowerShell. Do not put secrets in command arguments, shell history,
-  environment assignments shown in the command, or output. If the target tool
-  only accepts a secret as an argument or environment variable, stop and offer
-  a safer route such as a config file or stdin.
-- Keep credentials out of generated scripts and logs. If a credential must be
-  persisted, say exactly where it will be stored, create it with mode 600 (for
-  example `umask 077` before writing, or `chmod 600` right after), and state the
-  path and mode in the explanation.
+  Python's `getpass`, `read -rs` in bash or zsh, or
+  `Read-Host -AsSecureString` in PowerShell. Do not put secrets in command
+  arguments, shell history, environment assignments shown in the command, or
+  output. If the target tool only accepts a secret as an argument or
+  environment variable, stop and offer a safer route such as a config file
+  or stdin.
+- Keep credentials out of generated scripts and logs. If a credential must
+  be persisted, say exactly where it will be stored, create it with mode 600
+  (for example `umask 077` before writing, or `chmod 600` right after), and
+  state the path and mode in the explanation.
 - Preserve existing configuration. Parse and update only the requested keys;
   do not replace an entire config file with a minimal example. If the file
   format cannot be safely handled, fail without writing and tell the user.
@@ -61,5 +63,6 @@ interactive input handled by the command itself.
 5. If the command fails, ask for the error output with secrets and personal
    information removed.
 
-Do not claim the action succeeded just because the user has the command. Wait
-for them to run it and report the result, or verify through an available tool.
+Do not claim the action succeeded just because the user has the command.
+Wait for them to run it and report the result, or verify through an
+available tool.
