@@ -83,7 +83,7 @@ flowchart TD
 | `.workspace/SETUP.md` | First-run setup guide for the workspace. | Run when `user-profile.md` is missing. |
 | `.workspace/RELEASELOG.md` | Template release entries checked during sync. | Entries newer than the local release pointer. |
 | `Projects/` | Local project checkouts managed by their own repositories and ignored by the workspace. | The relevant focused map in `.workspace/Maps/ProjectMap/MAP.md`. |
-| `Documentation/` | Local source guides that point to authoritative remote materials; the materials stay in their source repositories. | The relevant topic's `source_of_truth.md`, indexed by `.workspace/Maps/ProjectMap/MAP.md`. |
+| `Documentation/` | Local source guides that point to authoritative remote materials; the materials stay in their source repositories. | The relevant topic's `README.md`, indexed by `.workspace/Maps/ProjectMap/MAP.md`. |
 | `.workspace/Maps/` | Workspace map families for projects, memories, and personas. | The relevant family's `MAP.md`. |
 | `.workspace/Maps/MemoryMap/` | Memory index, guidance, and individual memory files. | The relevant file linked from the [Memory Map](./.workspace/Maps/MemoryMap/MAP.md). |
 | `.workspace/Maps/PersonaMap/` | Persona index and individual persona instructions. | The persona file selected in `MAP.md`. |
@@ -177,7 +177,7 @@ title. There are no Jira tickets or `Minor/` prefixes by default.
 │   └── <project>/             project checkout managed by its own repository
 ├── Documentation/             source guides and remote links
 │   └── <topic>/
-│       └── source_of_truth.md canonical source guide
+│       └── README.md canonical source guide
 ├── .agents/skills/            skills discovered by agent tools
 ├── CHANGELOG.md               one-time workspace migrations and notes
 └── .workspace/

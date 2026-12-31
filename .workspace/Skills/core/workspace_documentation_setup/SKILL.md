@@ -44,7 +44,7 @@ use the Memory Map and its guidance.
 Use a descriptive, lowercase topic directory:
 
 ```text
-Documentation/<topic>/source_of_truth.md
+Documentation/<topic>/README.md
 ```
 
 Keep the guide concise and include only what helps future work:
@@ -70,7 +70,7 @@ family just to index one documentation topic.
 
 1. Add or update a concise focused map, normally under
    `.workspace/Maps/ProjectMap/`, that points to
-   `Documentation/<topic>/source_of_truth.md` and states when to read it.
+   `Documentation/<topic>/README.md` and states when to read it.
 2. Add the focused map to `.workspace/Maps/ProjectMap/MAP.md` when that is the
    appropriate index. If the topic belongs in another existing map family,
    route it there instead and keep the family index consistent.
