@@ -2,8 +2,8 @@
 name: workspace_project_setup
 description: |
   Use whenever adding, cloning, registering, or setting up a new standalone
-  project checkout under the workspace's `projects/` directory, or a read-only
-  reference checkout under `documentation/`. Trigger even when the
+  project checkout under the workspace's `Projects/` directory, or a read-only
+  reference checkout under `Documentation/`. Trigger even when the
   user does not mention maps or sync files: this workflow covers the clone,
   safety checks, project map, setup guidance, README, and manual sync manifest.
 ---
@@ -11,16 +11,16 @@ description: |
 # Add a project checkout to the workspace
 
 Use this skill when the user explicitly asks to add a project checkout under
-`projects/`, or a read-only reference checkout under `documentation/`. Treat it
+`Projects/`, or a read-only reference checkout under `Documentation/`. Treat it
 as an end-to-end workspace integration, not just a
 `git clone` command.
 
-Working checkouts live under `projects/` and hold code the workspace works on.
-Reference checkouts live under `documentation/` and hold read-only source
+Working checkouts live under `Projects/` and hold code the workspace works on.
+Reference checkouts live under `Documentation/` and hold read-only source
 material; never make changes inside a reference checkout.
 
 An explicit request such as “add this repository to my workspace” or “clone
-this project into `projects/`” authorizes the clone. A request to document,
+this project into `Projects/`” authorizes the clone. A request to document,
 review, or plan a project does not. Ask for missing repository URL or desired
 checkout path. Never choose a potentially conflicting path or clone over an
 existing directory.
@@ -34,8 +34,8 @@ existing directory.
    and `.workspace/SETUP.md`.
 3. Read `workspace_map_creation` for map structure and link conventions.
 4. Inspect `.gitignore` and nearby project docs before deciding which workspace
-   references need changes. `projects/` is currently ignored as a whole, and
-   each reference checkout under `documentation/` is ignored by its own rule;
+   references need changes. `Projects/` is currently ignored as a whole, and
+   each reference checkout under `Documentation/` is ignored by its own rule;
    do not change the existing policy without asking.
 
 ## 2. Establish the project identity and location
@@ -96,8 +96,8 @@ workspace-owned locations as applicable:
    needed for the project. Prefer its existing route through the Project Map;
    avoid adding project details or redundant skill instructions to root
    guidance.
-7. **Ignore policy:** Preserve the existing ignore rules: `projects/` as a
-   whole, and one rule per reference checkout under `documentation/`. Do not
+7. **Ignore policy:** Preserve the existing ignore rules: `Projects/` as a
+   whole, and one rule per reference checkout under `Documentation/`. Do not
    force-add checkout contents to the workspace repository.
 
 Do not add a `CHANGELOG.md` entry for workspace changes fully represented by
@@ -112,8 +112,8 @@ Before finishing:
   project paths.
 - Confirm the map index, sync manifest, README, and setup checklist agree on
   the project path and purpose.
-- Confirm `projects/` remains ignored, each reference checkout under
-  `documentation/` is ignored, and the new checkout was not staged in
+- Confirm `Projects/` remains ignored, each reference checkout under
+  `Documentation/` is ignored, and the new checkout was not staged in
   the workspace repository.
 - Run `git diff --check` and review the full workspace diff.
 - Report the clone state, changed workspace files, and any follow-up needed.

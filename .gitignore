@@ -17,7 +17,7 @@ oauth_client*.json
 *.token.json
 
 # Local project checkouts (managed by their own repositories)
-projects/
+Projects/
 
 # Local-only personal memory (never version or force-add)
 /.workspace/Maps/MemoryMap/private/
