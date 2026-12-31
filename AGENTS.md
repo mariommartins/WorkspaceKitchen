@@ -139,11 +139,11 @@ report it and ask before creating or replacing it.
 
 ### 7. Set up local project clones
 
-Create the ignored `projects/` folder if it does not exist. It holds the local
+Create the ignored `Projects/` folder if it does not exist. It holds the local
 project clones; it is not itself a Git repository.
 
 Ask user which repositories should be part of this workspace. Collect the
-canonical remote URL and intended checkout path under `projects/` for each one,
+canonical remote URL and intended checkout path under `Projects/` for each one,
 plus a short topic description when useful. The workspace repository configured
 in step 3 is separate from these project checkouts; do not add it to the expected
 checkout list. If the user names no repositories, record that there are none yet

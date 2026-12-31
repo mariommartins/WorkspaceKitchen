@@ -82,8 +82,8 @@ flowchart TD
 | `AGENTS.md` | Workspace rules and routing. | The entry point for requests. |
 | `.workspace/SETUP.md` | First-run setup guide for the workspace. | Run when `user-profile.md` is missing. |
 | `.workspace/RELEASELOG.md` | Template release entries checked during sync. | Entries newer than the local release pointer. |
-| `projects/` | Local project checkouts managed by their own repositories and ignored by the workspace. | The relevant focused map in `.workspace/Maps/ProjectMap/MAP.md`. |
-| `documentation/` | Local source guides that point to authoritative remote materials; the materials stay in their source repositories. | The relevant topic's `source_of_truth.md`, indexed by `.workspace/Maps/ProjectMap/MAP.md`. |
+| `Projects/` | Local project checkouts managed by their own repositories and ignored by the workspace. | The relevant focused map in `.workspace/Maps/ProjectMap/MAP.md`. |
+| `Documentation/` | Local source guides that point to authoritative remote materials; the materials stay in their source repositories. | The relevant topic's `source_of_truth.md`, indexed by `.workspace/Maps/ProjectMap/MAP.md`. |
 | `.workspace/Maps/` | Workspace map families for projects, memories, and personas. | The relevant family's `MAP.md`. |
 | `.workspace/Maps/MemoryMap/` | Memory index, guidance, and individual memory files. | The relevant file linked from the [Memory Map](./.workspace/Maps/MemoryMap/MAP.md). |
 | `.workspace/Maps/PersonaMap/` | Persona index and individual persona instructions. | The persona file selected in `MAP.md`. |
@@ -91,7 +91,7 @@ flowchart TD
 | `.workspace/Skills/` | Canonical content for workspace skills linked under `.agents/skills/`: `core/` is provided by the template, `custom/` is added by the workspace. | The relevant `SKILL.md`. |
 | `.workspace/Maps/ProjectMap/MAP.md` | Index of the focused project maps. | Use it after root routing points to an area. |
 
-Projects under `projects/` are local checkouts owned by their own repositories
+Projects under `Projects/` are local checkouts owned by their own repositories
 and ignored by the workspace. Sync is manual and only happens when requested.
 
 ## How setup and sync work
@@ -149,8 +149,8 @@ a human-readable summary; follow the linked `SKILL.md` for the actual guidance.
 | [`workspace_map_creation`](./.workspace/Skills/core/workspace_map_creation/SKILL.md) | Create and maintain workspace map families and their routing. |
 | [`workspace_memory_creation`](./.workspace/Skills/core/workspace_memory_creation/SKILL.md) | Create, update, and safely store memories. |
 | [`workspace_persona_creation`](./.workspace/Skills/core/workspace_persona_creation/SKILL.md) | Create and maintain named personas and their activation routing. |
-| [`workspace_project_setup`](./.workspace/Skills/core/workspace_project_setup/SKILL.md) | Add and register project checkouts under `projects/`, including their workspace maps and sync guidance. |
-| [`workspace_documentation_setup`](./.workspace/Skills/core/workspace_documentation_setup/SKILL.md) | Add local guides that route to authoritative remote sources under `documentation/`. |
+| [`workspace_project_setup`](./.workspace/Skills/core/workspace_project_setup/SKILL.md) | Add and register project checkouts under `Projects/`, including their workspace maps and sync guidance. |
+| [`workspace_documentation_setup`](./.workspace/Skills/core/workspace_documentation_setup/SKILL.md) | Add local guides that route to authoritative remote sources under `Documentation/`. |
 | [`workspace_skill_troubleshooting`](./.workspace/Skills/core/workspace_skill_troubleshooting/SKILL.md) | Report skill failures and troubleshoot or update procedures with user consent. |
 | [`workspace_skill_creation`](./.workspace/Skills/core/workspace_skill_creation/SKILL.md) | Create and maintain skills using this workspace's structure and registration. |
 
@@ -173,9 +173,9 @@ title. There are no Jira tickets or `Minor/` prefixes by default.
 ├── CLAUDE.md                  pointer to AGENTS.md
 ├── README.md                  this overview
 ├── user-profile.md            user's role and personal-work preferences
-├── projects/                  ignored local project checkouts
+├── Projects/                  ignored local project checkouts
 │   └── <project>/             project checkout managed by its own repository
-├── documentation/             source guides and remote links
+├── Documentation/             source guides and remote links
 │   └── <topic>/
 │       └── source_of_truth.md canonical source guide
 ├── .agents/skills/            skills discovered by agent tools
@@ -185,7 +185,7 @@ title. There are no Jira tickets or `Minor/` prefixes by default.
     ├── SETUP.md               first-run setup guide
     ├── WorkspaceSync.md       explicit, manual sync source of truth
     ├── Maps/                  workspace map families
-    │   ├── ProjectMap/        map index for projects/ areas
+    │   ├── ProjectMap/        map index for Projects/ areas
     │   │   ├── MAP.md         index of focused maps
     │   │   └── <map>.md       individual focused project maps
     │   ├── MemoryMap/         memory rules and index

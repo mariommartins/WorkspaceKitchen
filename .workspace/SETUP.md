@@ -66,7 +66,7 @@ report it and ask before creating or replacing it.
 
 ## 5. Set up local project clones
 
-Create the ignored `projects/` folder if it does not exist. It holds the local
+Create the ignored `Projects/` folder if it does not exist. It holds the local
 project clones; it is not itself a Git repository. Use the expected project
 list and guarded clone procedure in `.workspace/WorkspaceSync.md`. Announce
 missing projects and ask before cloning unless user explicitly requested setup

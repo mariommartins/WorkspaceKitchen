@@ -2,7 +2,7 @@
 name: workspace_documentation_setup
 description: |
   Use whenever adding or organizing a new topic, source guide, or source-of-truth
-  entry under the workspace's `documentation/` directory. Trigger for requests to keep a
+  entry under the workspace's `Documentation/` directory. Trigger for requests to keep a
   local index of authoritative remote materials, including Google Drive,
   documents, websites, and external repositories, and integrate it into the
   workspace maps and overview.
@@ -11,16 +11,16 @@ description: |
 # Add a documentation entry to the workspace
 
 Use this skill when the user wants a new topic or source guide under
-`documentation/`. Treat it as a complete workspace-routing task: create a concise
+`Documentation/`. Treat it as a complete workspace-routing task: create a concise
 local guide to authoritative material, then connect it to the relevant maps and
 workspace overview.
 
 Do not treat this as permission to clone a repository, copy an archive, or
 retrieve restricted remote content. Read-only reference clones under
-`documentation/` are registered checkouts managed by
+`Documentation/` are registered checkouts managed by
 `.workspace/WorkspaceSync.md` and set up through `workspace_project_setup`;
 this skill only writes guides. If the user wants a working code checkout under
-`projects/`, use `workspace_project_setup` instead. For memory recording,
+`Projects/`, use `workspace_project_setup` instead. For memory recording,
 use the Memory Map and its guidance.
 
 ## 1. Establish scope and source of truth
@@ -44,7 +44,7 @@ use the Memory Map and its guidance.
 Use a descriptive, lowercase topic directory:
 
 ```text
-documentation/<topic>/source_of_truth.md
+Documentation/<topic>/source_of_truth.md
 ```
 
 Keep the guide concise and include only what helps future work:
@@ -70,7 +70,7 @@ family just to index one documentation topic.
 
 1. Add or update a concise focused map, normally under
    `.workspace/Maps/ProjectMap/`, that points to
-   `documentation/<topic>/source_of_truth.md` and states when to read it.
+   `Documentation/<topic>/source_of_truth.md` and states when to read it.
 2. Add the focused map to `.workspace/Maps/ProjectMap/MAP.md` when that is the
    appropriate index. If the topic belongs in another existing map family,
    route it there instead and keep the family index consistent.
@@ -78,14 +78,14 @@ family just to index one documentation topic.
    existing map route is insufficient. Keep domain details in the focused map.
 4. Update `README.md` only where its human-facing inventory, privacy overview,
    or repository-layout example should include this entry. The generic
-   `documentation/` row already explains the folder; avoid duplicating the guide's
+   `Documentation/` row already explains the folder; avoid duplicating the guide's
    detailed contents.
 5. Update `.workspace/SETUP.md`'s tracked entry-point list if the new focused
    map is a required workspace entry point.
 6. Do not add a remote source to the expected project-clone list in
    `.workspace/WorkspaceSync.md`; that list is for local Git checkouts —
-   working checkouts under `projects/` and read-only reference checkouts under
-   `documentation/` — and adding one is a `workspace_project_setup` task. The
+   working checkouts under `Projects/` and read-only reference checkouts under
+   `Documentation/` — and adding one is a `workspace_project_setup` task. The
    skill's own registration in the expected skill list is
    separate.
 7. Check `.gitignore` before adding files. Documentation guides are workspace-owned

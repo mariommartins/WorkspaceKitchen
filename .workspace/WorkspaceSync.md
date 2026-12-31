@@ -70,8 +70,8 @@ install from another repository. Expected core skills:
 - `workspace_changelog` — when and how to add or process changelog entries
 - `workspace_release_sync` — check and apply template release updates during
   explicit sync
-- `workspace_project_setup` — add and register project checkouts under `projects/`
-- `workspace_documentation_setup` — add and route source guides under `documentation/`
+- `workspace_project_setup` — add and register project checkouts under `Projects/`
+- `workspace_documentation_setup` — add and route source guides under `Documentation/`
 - `workspace_persona_creation` — create and maintain named workspace personas
 - `workspace_memory_creation` — create, update, and safely store memories
 - `workspace_skill_troubleshooting` — report failures and investigate or
