@@ -21,7 +21,19 @@ Projects/
 
 # Local-only personal memory (never version or force-add)
 /.workspace/Maps/MemoryMap/private/
+
+# Per-user profile written during first-run setup
+/user-profile.md
 # Per-user changelog pointer for manual workspace sync
 .workspace-state
 # Per-user release log pointer for manual workspace sync
 .workspace-release-state
+
+# AI tool local settings (personal per-tool state)
+.claude/
+.kiro/
+.lumen/
+
+# Local dependency installs and lockfiles
+node_modules/
+skills-lock.json

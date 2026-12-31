@@ -1,23 +1,29 @@
 # Workspace Setup
 
-This is an agent-facing guide for first-run setup. Do not execute it until
-user confirms setup. It configures this workspace only; it does not install
-external skills, run background sync, or access live devices.
+Agent-facing guide for first-run setup. Do not execute until the user confirms
+setup. It configures this workspace only; it does not install external skills,
+run background sync, or access live devices.
 
 ## 1. Confirm the profile
 
 Check for `user-profile.md` at the workspace root.
 
-- If it exists, read it and preserve it.
-- If it is missing, ask user for their profession or role and infer an
-  appropriate presentation style from it. Create it only after they answer,
-  using:
+- If it exists, read and preserve it. If it has no `AI tools` line, ask the
+  question below and add only that line.
+- If it is missing, ask the user for their profession or role and infer a
+  presentation style from it. If they say engineer, follow up with: "Which
+  platform? (Android, iOS, Web, Backend, or other?)" and record the platform
+  in the role, so explanations can be anchored in it. Then ask which AI coding
+  tools they use with this workspace, for example OpenCode, Claude Code,
+  Cursor, Kiro, GitHub Copilot, or Codex. Create the profile only after they
+  answer, using:
 
   ```md
   # User Profile
 
   - **Role:** <role>
   - **Presentation style:** <how results should be presented>
+  - **AI tools:** <tools the user named, comma-separated>
   ```
 
 Examples of the presentation style bullet:
@@ -33,7 +39,17 @@ it.
 
 Do not overwrite a profile that already exists.
 
-## 2. Verify workspace entry points
+## 2. Point each AI tool at AGENTS.md
+
+For each AI tool in the profile, check whether it reads `AGENTS.md` at the
+workspace root on its own; most current tools do, and `CLAUDE.md` already
+covers Claude Code. If a tool does not, ask before creating a minimal pointer
+file in that tool's standard instructions location that tells it to read
+`AGENTS.md` as the single source of truth. Never copy `AGENTS.md` content into
+the pointer. If the pointer's location is not ignored by Git, mention that the
+user may want to commit it for the team.
+
+## 3. Verify workspace entry points
 
 Confirm these files exist:
 
@@ -49,36 +65,44 @@ Confirm these files exist:
 If a tracked file is missing, report it rather than reconstructing or replacing
 it silently.
 
-## 3. Initialize changelog and release state
+## 4. Initialize changelog and release state
 
 Use the `workspace_changelog` skill to initialize the local changelog pointer.
 If `.workspace-release-state` is missing, use `workspace_release_sync` to
 initialize its baseline pointer from the local `.workspace/RELEASELOG.md` and
 stop there.
 
-## 4. Reconcile workspace skills
+## 5. Reconcile workspace skills
 
-Follow the skill list and link checks in `.workspace/WorkspaceSync.md`.
-Skills are not installed from an upstream catalogue: the canonical files are
-already versioned in `.workspace/Skills/core/`, and `.agents/skills/` contains
-symlinks for discovery. If a link is missing or points somewhere unexpected,
-report it and ask before creating or replacing it.
+Follow the skill list and link checks in `.workspace/WorkspaceSync.md`. The
+canonical files are versioned in the `.workspace/Skills/` packages, and
+`.agents/skills/` contains symlinks for discovery. If a link is missing or
+points somewhere unexpected, report it and ask before creating or replacing
+it. A tool-specific folder such as `./.claude/skills/` may exist as a mirror
+created by that tool; treat it as derived state, never the source of truth.
 
-## 5. Set up local project clones
+## 6. Set up local project clones
 
 Create the ignored `Projects/` folder if it does not exist. It holds the local
-project clones; it is not itself a Git repository. Use the expected project
-list and guarded clone procedure in `.workspace/WorkspaceSync.md`. Announce
-missing projects and ask before cloning unless user explicitly requested setup
-and project cloning as part of the same request.
+project clones; it is not itself a Git repository. Reference checkouts live
+under `Documentation/` and are ignored individually in `.gitignore`. Use the
+expected project list and guarded clone procedure in
+`.workspace/WorkspaceSync.md`. Announce missing projects and ask before
+cloning unless the user explicitly requested setup and project cloning as part
+of the same request.
 
 Never clone a project over an existing directory. If the path exists but is not
 the expected repository, or has local changes, report it and stop for that
 project.
 
-## 6. Verify and report
+## 7. Verify and report
 
-Verify the workspace root, profile, changelog pointer, each canonical skill and
-its discoverable symlink, and each project that was cloned or already present.
-Report what is ready, skipped, or needs a follow-up. Do not run project scripts
-as part of workspace setup.
+Verify the workspace root, profile, AI tool pointers, changelog pointer, each
+canonical skill and its discoverable symlink, and each project that was cloned
+or already present. Report what is ready, skipped, or needs a follow-up. Do
+not run project scripts as part of workspace setup.
+
+Setup already covers what a sync does, so after the report write
+`last_synced=<current UTC ISO 8601 timestamp>` to `.workspace-state`, keeping
+its `changelog_pointer` line. Do not run workspace sync again in the same
+session.
