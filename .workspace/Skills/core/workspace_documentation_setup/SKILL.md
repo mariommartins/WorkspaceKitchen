@@ -16,7 +16,10 @@ local guide to authoritative material, then connect it to the relevant maps and
 workspace overview.
 
 Do not treat this as permission to clone a repository, copy an archive, or
-retrieve restricted remote content. If the user wants a code checkout under
+retrieve restricted remote content. Read-only reference clones under
+`documentation/` are registered checkouts managed by
+`.workspace/WorkspaceSync.md` and set up through `workspace_project_setup`;
+this skill only writes guides. If the user wants a working code checkout under
 `projects/`, use `workspace_project_setup` instead. For memory recording,
 use the Memory Map and its guidance.
 
@@ -80,8 +83,10 @@ family just to index one documentation topic.
 5. Update `.workspace/SETUP.md`'s tracked entry-point list if the new focused
    map is a required workspace entry point.
 6. Do not add a remote source to the expected project-clone list in
-   `.workspace/WorkspaceSync.md`; that list is for local Git checkouts under
-   `projects/`. The skill's own registration in the expected skill list is
+   `.workspace/WorkspaceSync.md`; that list is for local Git checkouts —
+   working checkouts under `projects/` and read-only reference checkouts under
+   `documentation/` — and adding one is a `workspace_project_setup` task. The
+   skill's own registration in the expected skill list is
    separate.
 7. Check `.gitignore` before adding files. Documentation guides are workspace-owned
    content; do not force-add secrets or ignored private files.
