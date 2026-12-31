@@ -25,6 +25,9 @@ entry-point `MAP.md` and, when useful, focused Markdown files beside it:
   it, then links to the relevant focused files.
 - Put detailed, domain-specific material in focused files and link to them
   relative to `MAP.md`.
+- In the ProjectMap family, create one focused `<project>Map.md` per project
+  or checkout. Do not combine several projects into a single focused map: each
+  map must load on demand only when its own project is relevant.
 - Keep each fact in one canonical file. Other files should route to it rather
   than duplicate its details.
 - Preserve useful differences between map families. For example, a family may
